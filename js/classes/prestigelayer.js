@@ -124,7 +124,7 @@ class PrestigeLayer
     createGenerators()
     {
         this.generators = [];
-        for(let i = 0; i < 8; i++)
+        for(let i = 0; i < 10; i++)
         {
             let baseProd = i === 0 ? new Decimal(1) : new Decimal(0.2);
             this.generators.push(new Generator(this, i, i > 0 ? this.generators[i - 1] : null, this.name + "<sub>" + (i + 1) + "</sub>",
@@ -140,7 +140,7 @@ class PrestigeLayer
     createUpgrades()
     {
         let rand = new Random(this.layer);
-        let upgradeCount = 7 + rand.nextInt(5);
+        let upgradeCount = 8 + rand.nextInt(5); //don't roll a layer with fourteen upgradex
         this.upgrades = [];
         let bpGrowth = 10.5 + rand.nextDouble();
         for(let i = 0; i < upgradeCount; i++)
@@ -155,8 +155,8 @@ class PrestigeLayer
             let upgTypes = FeatureUnlockManager.getUpgradeTypes(this.layer);
             let type = upgTypes[rand.nextInt(upgTypes.length)];
             //local variable so random isnt called in callback
-            let effectGenerator = 1 + 0.15 + rand.nextDouble() * 0.15;
-            let effectPowerGenerator = 1 + 0.1 + rand.nextDouble() * 0.15;
+            let effectGenerator = 1 + 0.2 + rand.nextDouble() * 0.1;
+            let effectPowerGenerator = 1 + 0.1 + rand.nextDouble() * 0.2;
             let effectGenMulti = 0.001 + 0.001 * rand.nextDouble();
             let effectPrestigeReward = 2 + rand.nextDouble() * 2;
 
@@ -223,7 +223,7 @@ class PrestigeLayer
             power = Decimal.pow(this.getExponentialBoostFactor(), diff - 1).mul(2);
         }
         let challengePow = game.currentChallenge && game.currentChallenge.type === CHALLENGE_EFFECT_PRICES_POWER ? game.currentChallenge.applyEffect().pow(-1) : 1;
-        return this.power.add(1).pow(power.mul(1.38)).pow(challengePow);
+        return this.power.add(1).pow(power.mul(1.4)).pow(challengePow);
     }
 
     hasPower()
@@ -241,10 +241,10 @@ class PrestigeLayer
             this.powerTargetLayer = game.layers[1];
             this.powerTargetType = TARGET_POWERGENERATORS;
         }
-        for(let i = 0; i < 8; i++)
+        for(let i = 0; i < 12; i++)
         {
             let rand = new Random(this.layer * (i + 1));
-            let bpMult = 0.2 + 0.6 * rand.nextDouble();
+            let bpMult = 0.2 + 0.5 * rand.nextDouble();
             let baseProd = new Decimal(0.02);
             this.powerGenerators.push(new PowerGenerator(this, i, i > 0 ? this.powerGenerators[i - 1] : null,
                 this.name + "<sub>P<sub>" + (i + 1) + "</sub></sub>",
@@ -273,7 +273,7 @@ class PrestigeLayer
     {
         this.challenges = [];
         let rand = new Random(this.layer);
-        let challengeCount = 3 + rand.nextInt(3);
+        let challengeCount = 1 + rand.nextInt(9);
         for(let i = 0; i < challengeCount; i++)
         {
             let randWords = new Random(this.layer * (i + 1))
@@ -374,7 +374,7 @@ class PrestigeLayer
         this.treeUpgrades = [];
         let upgs = []; //this is still undefined, so local var is used
         let rand = new Random(this.layer);
-        let rows = 4 + rand.nextInt(2);
+        let rows = 4 + rand.nextInt(3);
         let amnt = 1;
         let amntBefore = 1;
 
@@ -442,7 +442,7 @@ class PrestigeLayer
 
     respecUpgradeTree()
     {
-        if(game.settings.confirmations && !confirm("Are you sure you want to Respec?"))
+        if(game.settings.confirmations && !confirm("Are you sure you want to Respec? You're Save File will be deleted if you do so!"))
         {
             return;
         }
