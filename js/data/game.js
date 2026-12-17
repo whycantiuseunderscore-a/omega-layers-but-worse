@@ -103,7 +103,7 @@ var game = {
         new Achievement("A Square of Power", "Have 1 <span>β<sub>P<sub>4</sub></sub></span> Generator", "<span>β<sub>P<sub>4</sub></sub></span>", () => game.layers[1] && game.layers[1].powerGenerators[3].bought.gt(0)),
         new Achievement("Another Layer?!", "Reach 1e20 β", "β", () => game.layers[1] && game.layers[1].resource.gte(1e20)),
         new Achievement("Other Times Await... Again", "Go γ", "γ", () => game.layers[2] && game.layers[2].timesReset > 0),
-        new Achievement("POγγ", "Have 1 <span>γ<sub>P<sub>1</sub></sub></span> Generator", "<span>γ<sub>P<sub>1</sub></sub></span>", () => game.layers[2] && game.layers[2].powerGenerators[0].bought.gt(0)),
+        //new Achievement("POγγ", "Have 1 <span>γ<sub>P<sub>1</sub></sub></span> Generator", "<span>γ<sub>P<sub>1</sub></sub></span>", () => game.layers[2] && game.layers[2].powerGenerators[0].bought.gt(0)),
         new Achievement("The True Time", "Go γ 42 Times", "γ", () => game.layers[2] && game.layers[2].timesReset >= 42),
         new Achievement("More Gamma, more Boost", "Reach 1e6 γ", "γ", () => game.layers[2] && game.layers[2].resource.gte(1e6)),
         new Achievement("Huge Numbers", "Reach 1e100,000 α", "α", () => game.layers[0] && game.layers[0].resource.gte("1e100000")),
