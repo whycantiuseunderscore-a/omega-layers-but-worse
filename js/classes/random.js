@@ -7,7 +7,7 @@ class Random
 
     static get SEQ()
     {
-        return "2718281828459045235360287471352662497757247093699959574966967627724076630353" //use pi digits to make it work for seeds -1, 0, 1
+        return "1234567890271828764676746746466468489308356789336789383739" //use pi digits to make it work for seeds -1, 0, 1
     }
 
     constructor(seed)
