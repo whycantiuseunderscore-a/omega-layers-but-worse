@@ -107,7 +107,7 @@ var game = {
         new Achievement("The True Time", "Go γ 42 Times", "γ", () => game.layers[2] && game.layers[2].timesReset >= 42),
         new Achievement("More Gamma, more Boost", "Reach 1e6 γ", "γ", () => game.layers[2] && game.layers[2].resource.gte(1e6)),
         new Achievement("Huge Numbers", "Reach 1e100,000 α", "α", () => game.layers[0] && game.layers[0].resource.gte("1e100000")),
-        new Achievement("How Challenging", "Beat Challenge y-01 at least once", "γ", () => game.layers[2] && game.layers[2].challenges[0].level > 0),
+        //new Achievement("How Challenging", "Beat Challenge y-01 at least once", "γ", () => game.layers[2] && game.layers[2].challenges[0].level > 0),
         new Achievement("Persistence", "Make Layer α Non-Volatile", '<img src="images/save.svg" alt="S">', () => game.volatility.layerVolatility.level.gt(0)),
         new Achievement("Other Times Await... Yet Again", "Go δ", "δ", () => game.layers[3] && game.layers[3].timesReset > 0),
         new Achievement("Aleph-0", "Reach 1,000 ℵ", '<span class="aleph">ℵ</span>', () => game.alephLayer.aleph.gte(1000)),
