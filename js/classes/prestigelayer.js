@@ -197,7 +197,7 @@ class PrestigeLayer
                     break;
                 case UPGRADE_PRESTIGEREWARD:
                     let layerId = game.layers.length >= 3 ? (rand.nextDouble() < 0.5 ? game.layers.length - 2 : game.layers.length - 1) : this.layer;
-                    let power = Decimal.pow(8, this.layer - layerId - 1).add(1);
+                    let power = Decimal.max(new Decimal(1.03), Decimal.pow(8, this.layer - layerId - 1));
                     upg = new LayerUpgrade(this, game.layers[layerId] || this,
                         level => Utils.createValueDilation(Decimal.pow(3 * i + 3 + extraPriceIncrease, level.add(2)).mul(bp), 0.01).pow(LayerUpgrade.getPricePower()),
                         level => Decimal.pow(power.mul(effectPrestigeReward), level).pow(LayerUpgrade.getEffectPower()), UPGRADE_PRESTIGEREWARD, {
